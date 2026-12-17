@@ -47,10 +47,14 @@ Type check: `npm run typecheck`
 
 ```bash
 npm install -g eas-cli
-eas login
-eas build:configure
-eas build -p android --profile preview     # installable APK
-eas build -p android --profile production  # Play Store (.aab)
+```
+
+Windows PowerShell me `eas.ps1` execution policy ki wajah se block ho sakta hai. `eas.cmd` use karo:
+```powershell
+eas.cmd login
+eas.cmd build:configure
+eas.cmd build -p android --profile preview     # installable APK
+eas.cmd build -p android --profile production  # Play Store (.aab)
 ```
 Build se pehle `app.json` me `extra.apiUrl` ko apne live server (https://…) pe set kar do. APK me `http://` (bina https) server Android block karta hai — live server https par hi rakho.
 
