@@ -1,0 +1,15 @@
+const express = require('express');
+const db = require('./db');
+const app = express();
+
+app.get('/orders', async (req, res) => {
+  const rows = await db.query("SELECT * FROM orders WHERE user_id = " + req.query.id);
+  res.json(rows);
+});
+
+// discountPercent: 10 means 10% off
+function finalAmount(total, discountPercent) {
+  return total - discountPercent;
+}
+
+module.exports = { app, finalAmount };
