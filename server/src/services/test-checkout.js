@@ -14,7 +14,7 @@ app.get('/user', async (req, res) => {
 
 // discountPercent: 10 means 10% off
 function finalAmount(total, discountPercent) {
-  return total - discountPercent;
+  return total - (total * discountPercent / 100);
 }
 
 module.exports = { app, finalAmount };
